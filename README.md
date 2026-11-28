@@ -1,13 +1,17 @@
 # Riskmock
 
-![Bygg og deploy](https://github.com/navikt/helse-sparkel-institusjonsopphold/workflows/Bygg%20og%20deploy/badge.svg)
+![Bygg og deploy](https://github.com/navikt/helse-risk-mock/actions/workflows/main.yml/badge.svg)
 
-## Beskrivelse
+Gir svar på risikovurderinger i dev. Den ekte risikovurderingen virker ikke fullt ut i testmiljøet, så her kan vi selv styre hva svaret skal være.
 
-Risikovurdering er ikke fullverdig i testmiljøet fordi vi mocker dokumentene inn til Team SAS. Derfor har vi en mockapp
-hvor vi kan styre svarene vi ønsker.
+## Integrasjoner
 
-#### Bruk:
+- **Mottar** behovet `Risikovurdering` fra Spesialist på rapiden.
+- **Svarer** med løsningen på rapiden. Har vi ikke lagt inn et svar for personen, svarer appen at perioden kan godkjennes automatisk.
+
+Appen kjører bare i dev.
+
+## Styre svarene
 
 Appen holder på et in-memory map over ønskede svar på risikovurdering for et fødselsnummer. Dette kan endres med API-kall via port forwarding:
 
